@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>農場帳務 V2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <h1>🌾 農場帳務 V2</h1>
+      <p id="todayText"></p>
+    </header>
+
+    <section class="summary">
+      <div>本月收入：<span id="totalIncome">0</span> 元</div>
+      <div>本月支出：<span id="totalExpense">0</span> 元</div>
+      <div class="balance">本月剩餘：<span id="balance">0</span> 元</div>
+      <small>工項薪資只做紀錄，不列入支出</small>
+    </section>
+
+    <section class="menu">
+      <button onclick="showPage('incomePage')">💰 每週收入</button>
+      <button onclick="showPage('expensePage')">💸 每週支出</button>
+      <button onclick="showPage('workPage')">🌱 工項紀錄</button>
+      <button onclick="showPage('workerPage')">👥 工人管理</button>
+      <button onclick="showPage('reportPage')">📊 月報表</button>
+      <button onclick="exportExcel()">📁 匯出 Excel</button>
+    </section>
+
+    <section id="incomePage" class="page">
+      <button class="back" onclick="showPage('home')">← 回首頁</button>
+      <h2>💰 每週收入</h2>
+      <input type="date" id="incomeDate" />
+      <input type="number" id="incomeAmount" placeholder="收入金額" />
+      <input type="text" id="incomeNote" placeholder="備註" />
+      <button onclick="addIncome()">新增收入</button>
+      <div id="incomeList"></div>
+    </section>
+
+    <section id="expensePage" class="page">
+      <button class="back" onclick="showPage('home')">← 回首頁</button>
+      <h2>💸 每週支出</h2>
+      <input type="date" id="expenseDate" />
+      <select id="expenseType" onchange="toggleOtherExpense()">
+        <option>工資</option>
+        <option>工人伙食費</option>
+        <option>家人伙食費</option>
+        <option>貸款繳納</option>
+        <option>工作用品</option>
+        <option>其他</option>
+      </select>
+      <input type="text" id="otherExpense" class="hidden" placeholder="請輸入其他支出名稱" />
+      <input type="number" id="expenseAmount" placeholder="支出金額" />
+      <input type="text" id="expenseNote" placeholder="備註" />
+      <button onclick="addExpense()">新增支出</button>
+      <div id="expenseList"></div>
+    </section>
+
+    <section id="workPage" class="page">
+      <button class="back" onclick="showPage('home')">← 回首頁</button>
+      <h2>🌱 工項紀錄</h2>
+      <input type="date" id="workDate" />
+      <select id="workerSelect"></select>
+      <input type="text" id="workItem" placeholder="工項，例如：採收、包裝、除草" />
+      <input type="number" id="workSalary" placeholder="薪資紀錄" />
+      <input type="text" id="workNote" placeholder="備註" />
+      <button onclick="addWork()">新增工項</button>
+      <div id="workList"></div>
+    </section>
+
+    <section id="workerPage" class="page">
+      <button class="back" onclick="showPage('home')">← 回首頁</button>
+      <h2>👥 工人管理</h2>
+      <input type="text" id="newWorker" placeholder="新增工人姓名" />
+      <button onclick="addWorker()">新增工人</button>
+      <div id="workerList"></div>
+    </section>
+
+    <section id="reportPage" class="page">
+      <button class="back" onclick="showPage('home')">← 回首頁</button>
+      <h2>📊 月報表</h2>
+      <input type="month" id="monthPicker" onchange="render()" />
+      <div id="reportList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Microsoft JhengHei", sans-serif;
+    background:#edf4ef;
+    color:#333;
+}
+
+.app{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+header h1{
+    color:#2b5d42;
+    margin-bottom:10px;
+}
+
+#todayText{
+    color:#666;
+}
+
+.summary{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
+
+.summary div{
+    font-size:24px;
+    margin:10px 0;
+}
+
+.balance{
+    color:#2b5d42;
+    font-weight:bold;
+}
+
+.menu{
+    display:grid;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.menu button{
+    padding:18px;
+    font-size:24px;
+    border:none;
+    border-radius:15px;
+    background:#2b5d42;
+    color:white;
+    cursor:pointer;
+}
+
+.menu button:hover{
+    background:#234a35;
+}
+
+.page{
+    display:none;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.page h2{
+    margin-bottom:15px;
+    color:#2b5d42;
+}
+
+.back{
+    background:#888;
+    margin-bottom:15px;
+}
+
+input,
+select{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:18px;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#2b5d42;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#234a35;
+}
+
+.hidden{
+    display:none;
+}
+
+.card{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:12px;
+    margin-top:12px;
+}
+
+.deleteBtn{
+    background:#d9534f;
+}
+
+.editBtn{
+    background:#0275d8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+table th{
+    background:#2b5d42;
+    color:white;
+}
+
+@media(max-width:768px){
+
+    .summary div{
+        font-size:20px;
+    }
+
+    .menu button{
+        font-size:20px;
+    }
+
+    input,
+    select,
+    button{
+        font-size:18px;
+    }
+
+}
